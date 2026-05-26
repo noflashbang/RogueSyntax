@@ -239,16 +239,25 @@ public:
 	{
 		std::string out = "{";
 
-		std::for_each(Elements.begin(), Elements.end(), [&out](const auto& elem)
-			{
-				auto& [key, value] = elem;
-				out.append(value.Key->Inspect());
-				out.append(": ");
-				out.append(value.Value->Inspect());
-				out.append(", ");
-			});
+		std::vector<const HashEntry*> entries;
+		for (const auto& [hk, he] : Elements)
+		{
+			entries.push_back(&he);
+		}
 
-		if (Elements.size() > 0)
+		std::sort(entries.begin(), entries.end(), [](const HashEntry* a, const HashEntry* b) {
+			return a->Key->Inspect() < b->Key->Inspect();
+		});
+
+		for (const auto* entry : entries)
+		{
+			out.append(entry->Key->Inspect());
+			out.append(": ");
+			out.append(entry->Value->Inspect());
+			out.append(", ");
+		}
+
+		if (!entries.empty())
 		{
 			//remove the last comma
 			out.pop_back();

@@ -174,7 +174,7 @@ void InteractiveCompiler::InternalOnError(const RogueVm_RuntimeError& error)
 {
 	_hasError = true;
 	_lastError = error;
-	_stackTrace = error.StackTrace;
+	_stackTrace = error.StackTraceObj;
 }
 
 void InteractiveCompiler::InternalOnBreak(const StackTrace& stack)

@@ -1,12 +1,4 @@
 #include "VirtualMachine.h"
-#include "VirtualMachine.h"
-#include "VirtualMachine.h"
-#include "VirtualMachine.h"
-#include "VirtualMachine.h"
-#include "VirtualMachine.h"
-#include "VirtualMachine.h"
-#include "VirtualMachine.h"
-#include "VirtualMachine.h"
 #include "pch.h"
 
 
@@ -22,7 +14,7 @@ std::string StackTrace::ToString() const
 
 std::string RogueVm_RuntimeError::ToString() const
 {
-	return std::format("Runtime Error: {}\n{}", Message, StackTrace.ToString());
+	return std::format("Runtime Error: {}\n{}", Message, StackTraceObj.ToString());
 };
 
 RogueVM::RogueVM(const ByteCode& byteCode, const std::shared_ptr<ObjectFactory>& factory)
@@ -84,7 +76,7 @@ void RogueVM::Push(const IObject* obj)
 {
 	if (_sp >= _stack.size()) 
 	{ 
-		throw std::exception("Stack Overflow"); 
+		throw std::runtime_error("Stack Overflow"); 
 	}  
 	_stack[_sp++] = obj; 
 }
@@ -93,7 +85,7 @@ const IObject* RogueVM::Pop()
 { 
 	if (_sp == 0) 
 	{ 
-		throw std::exception("Stack Underflow"); 
+		throw std::runtime_error("Stack Underflow"); 
 	} 
 	_outputRegister =  _stack[--_sp];
 	return _outputRegister;
@@ -108,7 +100,7 @@ const Frame& RogueVM::CurrentFrame() const
 {
 	if (_frameIndex == 0)
 	{
-		throw std::exception("No frames");
+		throw std::runtime_error("No frames");
 	}
 	return _frames[_frameIndex - 1];
 }

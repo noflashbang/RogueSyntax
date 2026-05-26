@@ -1,6 +1,42 @@
 #include "Parser.h"
 #include "pch.h"
 
+const std::map<TokenType, Precedence>& GetPrecedences()
+{
+	static const std::map<TokenType, Precedence> PRECEDENCES = {
+		{TokenType::TOKEN_ASSIGN, Precedence::EQUALS},
+		{TokenType::TOKEN_INCREMENT, Precedence::SUM},
+		{TokenType::TOKEN_DECREMENT, Precedence::SUM},
+		{TokenType::TOKEN_EQ, Precedence::EQUALS},
+		{TokenType::TOKEN_NOT_EQ, Precedence::EQUALS},
+		{TokenType::TOKEN_LT, Precedence::LESSGREATER},
+		{TokenType::TOKEN_GT, Precedence::LESSGREATER},
+		{TokenType::TOKEN_PLUS, Precedence::SUM},
+		{TokenType::TOKEN_MINUS, Precedence::SUM},
+		{TokenType::TOKEN_SLASH, Precedence::PRODUCT},
+		{TokenType::TOKEN_ASTERISK, Precedence::PRODUCT},
+		{TokenType::TOKEN_LPAREN, Precedence::CALL},
+		{TokenType::TOKEN_LBRACKET, Precedence::INDEX},
+		{TokenType::TOKEN_LT_EQ, Precedence::LESSGREATER},
+		{TokenType::TOKEN_GT_EQ, Precedence::LESSGREATER},
+		{TokenType::TOKEN_AND, Precedence::EQUALS},
+		{TokenType::TOKEN_OR, Precedence::EQUALS},
+		{TokenType::TOKEN_BITWISE_AND, Precedence::LESSGREATER},
+		{TokenType::TOKEN_BITWISE_OR, Precedence::LESSGREATER},
+		{TokenType::TOKEN_BITWISE_XOR, Precedence::LESSGREATER},
+		{TokenType::TOKEN_SHIFT_LEFT, Precedence::LESSGREATER},
+		{TokenType::TOKEN_SHIFT_RIGHT, Precedence::LESSGREATER},
+		{TokenType::TOKEN_MODULO, Precedence::PRODUCT},
+		{TokenType::TOKEN_MODULO_ASSIGN, Precedence::PRODUCT},
+		{TokenType::TOKEN_PLUS_ASSIGN, Precedence::ASSIGN},
+		{TokenType::TOKEN_MINUS_ASSIGN, Precedence::ASSIGN},
+		{TokenType::TOKEN_ASTERISK_ASSIGN, Precedence::ASSIGN},
+		{TokenType::TOKEN_SLASH_ASSIGN, Precedence::ASSIGN}
+	};
+	return PRECEDENCES;
+}
+
+
 Parser::Parser(const Lexer& lexer) : _lexer(lexer)
 {
 	_prefixDispatch[TokenType::TOKEN_IDENT] = std::bind(&Parser::ParseIdentifier, this);
@@ -787,8 +823,9 @@ void Parser::RegisterPrefix(const TokenType& type, const PrefixParseFn& fn)
 
 Precedence Parser::CurrentPrecedence() const
 {
-	auto it = PRECEDENCES.find(_currentToken.Type);
-	if (it != PRECEDENCES.end())
+	auto prec = GetPrecedences();
+	auto it = prec.find(_currentToken.Type);
+	if (it != prec.end())
 	{
 		return it->second;
 	}
@@ -797,8 +834,9 @@ Precedence Parser::CurrentPrecedence() const
 
 Precedence Parser::PeekPrecedence() const
 {
-	auto it = PRECEDENCES.find(_nextToken.Type);
-	if (it != PRECEDENCES.end())
+	auto prec = GetPrecedences();
+	auto it = prec.find(_nextToken.Type);
+	if (it != prec.end())
 	{
 		return it->second;
 	}

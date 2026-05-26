@@ -1,8 +1,8 @@
-#include "RogueSyntax.h"
 #include "pch.h"
-#include "RogueSyntax.h"
 #include "Compiler.h"
 #include "Linker.h"
+#include "RogueSyntax.h"
+
 
 RogueSyntax::RogueSyntax() : _objectStore(std::make_shared<ObjectStore>()), _builtIn(std::make_shared<BuiltIn>(_objectStore->Factory()))
 {

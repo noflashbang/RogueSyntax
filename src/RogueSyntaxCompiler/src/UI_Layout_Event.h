@@ -10,7 +10,7 @@
 #include <mutex>
 #include <shared_mutex>
 #include <atomic>
-
+#include <algorithm>
 
 #include "UIConfig.h"
 

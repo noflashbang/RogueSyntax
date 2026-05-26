@@ -1,6 +1,7 @@
 #pragma once
 #include <StandardLib.h>
 #include <OpCode.h>
+#include <concepts>
 
 #define STACK_SIZE 2048
 #define GLOBAL_SIZE std::numeric_limits<int16_t>::max()
@@ -31,7 +32,7 @@ struct StackTrace
 struct RogueVm_RuntimeError
 {
 	std::string Message;
-	StackTrace StackTrace;
+	StackTrace StackTraceObj;
 
 	std::string ToString() const;
 };
